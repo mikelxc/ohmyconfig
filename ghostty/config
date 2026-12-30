@@ -1,0 +1,15 @@
+theme = Nord
+font-family = FiraCode Nerd Font Mono
+font-size = 13
+window-padding-x = 8
+window-padding-y = 6
+window-padding-balance = true
+macos-option-as-alt = left
+macos-titlebar-style = tabs
+copy-on-select = clipboard
+clipboard-trim-trailing-spaces = true
+mouse-hide-while-typing = true
+scrollback-limit = 100000000
+shell-integration-features = cursor,sudo,title,ssh-env,ssh-terminfo
+# Newline in Claude Code and other prompts.
+keybind = shift+enter=text:\n

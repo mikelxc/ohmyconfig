@@ -1,0 +1,88 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+palette = 'nord'
+command_timeout = 1000
+format = '$username$hostname$directory$git_branch$git_state$git_status$nodejs$bun$deno$python$rust$golang$nix_shell$cmd_duration$line_break$jobs$character'
+
+[palettes.nord]
+frost = '#88c0d0'
+ice = '#8fbcbb'
+blue = '#81a1c1'
+red = '#bf616a'
+orange = '#d08770'
+yellow = '#ebcb8b'
+green = '#a3be8c'
+purple = '#b48ead'
+muted = '#7b88a1'
+
+[username]
+format = '[$user]($style)@'
+style_user = 'muted'
+
+[hostname]
+ssh_only = true
+format = '[$hostname]($style) '
+style = 'bold orange'
+
+[directory]
+style = 'bold frost'
+truncation_length = 4
+truncation_symbol = '…/'
+
+[git_branch]
+format = '[$symbol$branch(:$remote_branch)]($style) '
+symbol = ' '
+style = 'purple'
+
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+style = 'yellow'
+ahead = '⇡${count}'
+behind = '⇣${count}'
+diverged = '⇡${ahead_count}⇣${behind_count}'
+staged = '+${count}'
+modified = '!${count}'
+untracked = '?${count}'
+stashed = '*${count}'
+
+[nodejs]
+format = '[ $version]($style) '
+style = 'green'
+detect_files = ['package.json', '.nvmrc', '.node-version']
+detect_folders = []
+detect_extensions = []
+
+[bun]
+format = '[ $version]($style) '
+style = 'orange'
+
+[deno]
+format = '[ $version]($style) '
+style = 'ice'
+
+[python]
+format = '[ $version( $virtualenv)]($style) '
+style = 'yellow'
+detect_extensions = []
+
+[rust]
+format = '[ $version]($style) '
+style = 'orange'
+detect_extensions = []
+
+[golang]
+format = '[ $version]($style) '
+style = 'ice'
+detect_extensions = []
+
+[nix_shell]
+format = '[ $name]($style) '
+style = 'blue'
+
+[cmd_duration]
+min_time = 3000
+format = '[$duration]($style) '
+style = 'muted'
+
+[character]
+success_symbol = '[❯](bold green)'
+error_symbol = '[❯](bold red)'

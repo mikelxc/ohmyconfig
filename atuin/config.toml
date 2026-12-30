@@ -1,0 +1,10 @@
+# Local history search only: nothing is synced.
+auto_sync = false
+update_check = false
+search_mode = "fuzzy"
+filter_mode = "global"
+workspaces = true
+style = "compact"
+inline_height = 20
+enter_accept = false
+secrets_filter = true

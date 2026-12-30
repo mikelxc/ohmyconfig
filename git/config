@@ -1,0 +1,46 @@
+# Shared git defaults, included from ~/.gitconfig. Identity, signing and editor
+# stay in the local file.
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	line-numbers = true
+	hyperlinks = true
+	syntax-theme = Nord
+[merge]
+	conflictStyle = zdiff3
+[diff]
+	algorithm = histogram
+	colorMoved = default
+	mnemonicPrefix = true
+	renames = true
+[push]
+	autoSetupRemote = true
+[fetch]
+	prune = true
+[rebase]
+	autoStash = true
+	updateRefs = true
+[rerere]
+	enabled = true
+[branch]
+	sort = -committerdate
+[tag]
+	sort = version:refname
+[column]
+	ui = auto
+[commit]
+	verbose = true
+[help]
+	autocorrect = prompt
+[alias]
+	st = status -sb
+	co = checkout
+	sw = switch
+	br = branch
+	ci = commit
+	lg = log --graph --abbrev-commit --decorate --format='%C(auto)%h%d %s %C(dim)%an, %ar'
+	dft = -c diff.external=difft diff
+	undo = reset --soft HEAD^

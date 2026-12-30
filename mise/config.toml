@@ -1,0 +1,6 @@
+# Global tool versions. A project's own mise.toml, .nvmrc or .node-version wins.
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
+
+[tools]
+node = "24"

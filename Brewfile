@@ -1,0 +1,37 @@
+# The command-line environment only: brew bundle --file=Brewfile
+# shell
+brew "starship"
+brew "zsh-autosuggestions"
+brew "zsh-completions"
+brew "zsh-syntax-highlighting"
+brew "fzf"
+brew "fzf-tab"
+brew "zoxide"
+brew "atuin"
+brew "direnv"
+brew "tmux"
+# files and text
+brew "bat"
+brew "eza"
+brew "fd"
+brew "ripgrep"
+brew "dust"
+brew "jq"
+brew "yq"
+brew "yazi"
+brew "btop"
+brew "tealdeer"
+# git
+brew "git"
+brew "gh"
+brew "git-delta"
+brew "difftastic"
+brew "lazygit"
+# languages
+brew "mise"
+brew "uv"
+brew "just"
+# editor
+brew "neovim"
+brew "tree-sitter-cli"
+cask "font-fira-code-nerd-font"
