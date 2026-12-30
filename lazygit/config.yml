@@ -1,0 +1,8 @@
+gui:
+  nerdFontsVersion: "3"
+  showRandomTip: false
+git:
+  diffRenderers:
+    - command: delta --dark --paging=never
+    - command: difft --color=always
+      type: extDiff

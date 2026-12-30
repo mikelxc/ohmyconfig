@@ -1,0 +1,12 @@
+onboarding = false
+
+[theme]
+name = "nord"
+auto_switch = false
+
+[terminal]
+# New panes, tabs and workspaces open in the current directory.
+new_cwd = "follow"
+
+[ui]
+status_indicators = "symbols"

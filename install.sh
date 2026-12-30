@@ -50,6 +50,35 @@ include_git() {
     git config --file "$HOME/.gitconfig" --add include.path "$repo/git/config"
 }
 
+include_ssh() {
+  local config="$HOME/.ssh/config" line="Include \"$repo/ssh/config\""
+  mkdir -p -m 700 "$HOME/.ssh"
+  [[ -f $config ]] && grep -qxF "$line" "$config" && return 0
+  local new
+  new=$(mktemp)
+  { printf '%s\n\n' "$line"; [[ ! -f $config ]] || cat "$config"; } >"$new"
+  [[ ! -f $config ]] || { mkdir -p "$backup/.ssh" && cp -p "$config" "$backup/.ssh/config"; }
+  cat "$new" >"$config"
+  chmod 600 "$config"
+  rm -f "$new"
+  echo "included ssh/config"
+}
+
+# Only fills in a status line where there is none.
+claude_statusline() {
+  local settings="$HOME/.claude/settings.json"
+  [[ -f $settings ]] && command -v jq >/dev/null || return 0
+  jq -e '.statusLine' "$settings" >/dev/null && return 0
+  local new
+  new=$(jq --arg c "$repo/claude/statusline.sh" '.statusLine = {type: "command", command: $c}' "$settings")
+  mkdir -p "$backup/.claude" && cp -p "$settings" "$backup/.claude/settings.json"
+  printf '%s\n' "$new" >"$settings"
+  echo "set the Claude Code status line"
+}
+
+include_ssh
+claude_statusline
+
 if [[ -d /usr/share/omarchy ]]; then
   line="source \"$repo/bash/omarchy.bash\""
   grep -qF "$line" "$HOME/.bashrc" || printf '\n%s\n' "$line" >>"$HOME/.bashrc"
@@ -75,5 +104,11 @@ link starship/starship.toml .config/starship.toml
 link tmux/tmux.conf .config/tmux/tmux.conf
 link ghostty/config .config/ghostty/config
 link atuin/config.toml .config/atuin/config.toml
+link lazygit/config.yml "Library/Application Support/lazygit/config.yml"
+if command -v herdr >/dev/null; then link herdr/config.toml .config/herdr/config.toml; fi
+# Karabiner replaces its file when it saves, so this is a starting copy, not a link.
+if [[ -d /Applications/Karabiner-Elements.app && ! -e $HOME/.config/karabiner/karabiner.json ]]; then
+  mkdir -p "$HOME/.config/karabiner" && cp "$repo/karabiner/karabiner.json" "$HOME/.config/karabiner/"
+fi
 include_git
 if [[ -d $backup ]]; then echo "backup: $backup"; fi

@@ -1,0 +1,5 @@
+# Included at the top of ~/.ssh/config. Hosts and keys stay in the local file.
+Host *
+  # Notice a dead connection in about 90 seconds instead of hanging.
+  ServerAliveInterval 30
+  ServerAliveCountMax 3

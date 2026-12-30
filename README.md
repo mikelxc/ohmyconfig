@@ -29,7 +29,12 @@ Anything `install.sh` replaces is moved to `~/.local/state/ohmyconfig/backup-<ti
 - `starship/`, `tmux/`, `ghostty/`, `atuin/`, `mise/`: linked into `~/.config`.
 - `git/config`: shared defaults, included from `~/.gitconfig`.
 - `bash/omarchy.bash`: small additions to Omarchy's own bash setup.
-- `emacs/`, `macOS/`: older Doom Emacs config and Mac setup notes.
+- `ssh/config`: keepalives, included from `~/.ssh/config`. Hosts and keys stay local.
+- `claude/statusline.sh`: Claude Code status line with model, branch, context used and cost.
+- `herdr/`, `lazygit/`: linked where the tool is used.
+- `karabiner/`: Caps Lock as Control, app shortcuts, left Option for Chinese input. Copied to a new
+  Mac only; after changing rules, copy `~/.config/karabiner/karabiner.json` back here.
+- `macOS/defaults.sh`, `macOS/Brewfile`: system preferences and apps for a new Mac, run by hand.
 
 `~/.zshenv`, `~/.zprofile`, `~/.zshrc` and `~/.gitconfig` are ordinary local files that load the
 shared ones. Machine-specific settings, identity and lines added by installers belong there.
