@@ -34,5 +34,4 @@ brew "just"
 # editor
 brew "neovim"
 brew "tree-sitter-cli"
-brew "rust-analyzer"
 cask "font-fira-code-nerd-font"

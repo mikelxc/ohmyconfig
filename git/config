@@ -1,6 +1,7 @@
-# Shared git defaults, included from ~/.gitconfig. Identity, signing and editor
+# Shared git defaults, included from ~/.gitconfig. Identity and signing
 # stay in the local file.
 [core]
+	editor = nvim
 	pager = delta
 [interactive]
 	diffFilter = delta --color-only

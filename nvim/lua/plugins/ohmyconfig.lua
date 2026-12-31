@@ -17,10 +17,6 @@ return {
       inlay_hints = { enabled = false },
       servers = {
         bashls = {},
-        cssls = {},
-        html = {},
-        -- Only where deno is installed; it attaches to deno.json projects.
-        denols = { enabled = vim.fn.executable("deno") == 1, mason = false },
       },
     },
   },
